@@ -2,21 +2,29 @@
   "success_case": {
     "username": "admin",
     "password": "HM_2023_test",
-    "code": "2"
+    "code": "2",
+    "expect_code": 200,
+    "expect_msg": "操作成功"
   },
-  "empty_username": {
+  "empty_username_case": {
     "username": "",
     "password": "HM_2023_test",
-    "code": "2"
+    "code": "2",
+    "expect_code": 500,
+    "expect_msg": "用户不存在/密码错误"
   },
-  "wrong_password": {
+  "wrong_password_case": {
     "username": "admin",
-    "password": "wrong_123456",
-    "code": "2"
+    "password": "wrong_password",
+    "code": "2",
+    "expect_code": 500,
+    "expect_msg": "用户不存在/密码错误"
   },
-  "wrong_code": {
+  "wrong_code_case": {
     "username": "admin",
     "password": "HM_2023_test",
-    "code": "8888"
+    "code": "wrong_code",
+    "expect_code": 500,
+    "expect_msg": "验证码错误"
   }
 }

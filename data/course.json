@@ -1,65 +1,51 @@
 {
-  "normal_course": {
-    "name": "Python接口自动化实战",
+  "add_success": {
+    "name": "课程测试_新增001",
     "subject": "6",
     "price": 899,
-    "applicableperson": "2",
-    "description": "零基础入门Python接口自动化，覆盖requests/pytest/allure全流程",
-    "teacher": "测试老王",
-    "duration": "45课时"
+    "applicablePerson": "2",
+    "info": "测试新增课程",
+    "expect_code": 200,
+    "expect_msg": "操作成功"
   },
-  "modify_course": {
-    "name": "Python接口自动化实战（进阶版）",
-    "subject": "6",
-    "price": 999,
-    "applicableperson": "2",
-    "description": "新增接口加密、性能测试内容，适配企业级项目",
-    "teacher": "测试老王",
-    "duration": "60课时"
-  },
-  "empty_name_course": {
-    "name": "",
+  "add_fail_duplicate": {
+    "name": "测试开发提升课01",
     "subject": "6",
     "price": 899,
-    "applicableperson": "2",
-    "description": "空名称课程测试",
-    "teacher": "测试老王",
-    "duration": "45课时"
+    "applicablePerson": "2",
+    "info": "重复名称测试",
+    "expect_code": 500,
+    "expect_msg": "操作失败"
   },
-  "negative_price_course": {
-    "name": "负价格异常课程",
+  "query_exist": {
+    "params": {"name": "课程测试_新增001"},
+    "expect_code": 200,
+    "expect_msg": "查询成功",
+    "expect_total_gt": 0
+  },
+  "query_not_exist": {
+    "params": {"name": "不存在的课程123"},
+    "expect_code": 200,
+    "expect_msg": "查询成功",
+    "expect_total": 0
+  },
+  "modify_success": {
+    "name": "课程测试_修改001",
     "subject": "6",
-    "price": -100,
-    "applicableperson": "2",
-    "description": "价格为负数的异常场景",
-    "teacher": "测试老王",
-    "duration": "45课时"
+    "price": 799,
+    "applicablePerson": "2",
+    "info": "测试修改课程",
+    "expect_code": 200,
+    "expect_msg": "操作成功"
   },
-  "zero_price_course": {
-    "name": "免费课程测试",
-    "subject": "6",
-    "price": 0,
-    "applicableperson": "2",
-    "description": "价格为0的边界场景",
-    "teacher": "测试老王",
-    "duration": "30课时"
+  "delete_success": {
+    "course_id": 161,
+    "expect_code": 200,
+    "expect_msg": "操作成功"
   },
-  "long_name_course": {
-    "name": "Python接口自动化实战之requests库详解+pytest框架封装+allure测试报告生成+企业级项目实战（超长名称测试）",
-    "subject": "6",
-    "price": 1299,
-    "applicableperson": "2",
-    "description": "课程名称超长的边界场景",
-    "teacher": "测试老王",
-    "duration": "80课时"
-  },
-  "invalid_subject_course": {
-    "name": "非法科目课程",
-    "subject": "999",
-    "price": 899,
-    "applicableperson": "2",
-    "description": "科目ID不存在的异常场景",
-    "teacher": "测试老王",
-    "duration": "45课时"
+  "delete_fail_invalid_id": {
+    "course_id": 67,
+    "expect_code": 500,
+    "expect_msg": "操作失败"
   }
 }

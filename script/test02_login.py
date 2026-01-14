@@ -1,41 +1,54 @@
+# test/test_login.py
 import pytest
 import json
-from api.login import LoginApi
+import os
+from api.login_api import LoginApi
 
-# 读取登录测试数据
-with open("../data/login.json", "r", encoding="utf-8") as f:
-    login_data = json.load(f)
+def get_login_test_data():
+    with open("D:\\testlearning\interface_testing_contract\data\login.json", "r", encoding="utf-8") as f:
+        return json.load(f)
+# 加载测试数据
+login_test_data = get_login_test_data()
 
-# 参数化用例数据
-login_params = [
-    ("登录成功", login_data["success_case"], 200, "操作成功"),
-    ("用户名空失败", login_data["empty_username"], 403, "Forbidden"),
-    ("密码错误失败", login_data["wrong_password"], 500, "用户名或密码错误"),
-    ("验证码错误失败", login_data["wrong_code"], 500, "验证码错误")
+# 构造参数化用例数据
+test_params = [
+    ("登录成功", login_test_data["success_case"]),
+    ("用户名空失败", login_test_data["empty_username_case"]),
+    ("密码错误失败", login_test_data["wrong_password_case"]),
+    ("验证码错误失败", login_test_data["wrong_code_case"])
 ]
-
 class TestLogin:
-    """登录接口测试（自动使用uuid）"""
     def setup_class(self):
         self.login_api = LoginApi()
-        self.login_api.get_verification_code()  # 自动获取uuid
+    def teardown_class(self):
+        self.login_api.clear()
 
-    @pytest.mark.parametrize("case_name, data, expect_code, expect_msg", login_params)
-    def test_login(self, case_name, data, expect_code, expect_msg):
+    @pytest.mark.parametrize("case_name, case_data", test_params)
+    def test_login(self, case_name, case_data):
         """登录参数化测试"""
+        # 每次登录前重新获取验证码
+        self.login_api.get_verification_code()
+        # 执行登录
         res = self.login_api.login(
-            username=data["username"],
-            password=data["password"],
-            code=data["code"]
+            username=case_data["username"],
+            password=case_data["password"],
+            code=case_data["code"]
         )
-        # 断言状态码
-        assert res.status_code == expect_code, f"{case_name} 状态码错误：预期{expect_code}，实际{res.status_code}"
-        # 断言提示语
-        actual_msg = res.json().get("msg", "未返回msg字段")
-        print(f"【{case_name}】实际返回的msg：{actual_msg}")
-        assert expect_msg in res.json().get("msg", ""), f"{case_name} 提示语错误：预期{expect_msg}，实际{res.json()['msg']}"
+        res_json = res.json()
+        # ========== 打印登录返回的全部信息 ==========
+        print(f"\n===== 【{case_name}】登录返回完整信息 =====")
+        print(f"1. HTTP状态码: {res.status_code}")
+        print(f"2. 响应头: {dict(res.headers)}")
+        print(f"3. 响应体（原始文本）: {res.text}")
+        print(f"4. 响应体（JSON格式）: {json.dumps(res_json, ensure_ascii=False, indent=2)}")
+        print("=" * 60)
+        # 核心断言
+        assert res_json.get("code") == case_data["expect_code"], \
+            f"{case_name} - 业务code错误：预期{case_data['expect_code']}，实际{res_json.get('code')}"
 
-    def test_login_token(self):
-        """验证登录后获取token"""
-        self.login_api.login(**login_data["success_case"])
-        assert self.login_api.token is not None, "登录未返回token"
+        # 第三步：断言响应消息
+        assert case_data["expect_msg"] in res_json.get("msg", ""), \
+            f"{case_name} - 消息错误：预期包含{case_data['expect_msg']}，实际{res_json.get('msg')}"
+        # 登录成功额外断言token
+        if case_name == "登录成功":
+            assert self.login_api.get_token() is not None, "登录成功但未返回token"

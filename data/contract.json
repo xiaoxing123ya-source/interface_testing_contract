@@ -1,58 +1,52 @@
 {
-  "normal_contract": {
-    "contractName": "Python自动化课程购买合同",
-    "courseId": "",
-    "contractNo": "CON20260113001",
-    "signDate": "2026-01-13",
-    "validityPeriod": "1年",
-    "amount": 899,
-    "signatory": "张三",
-    "contactPhone": "13800138000"
+  "upload_success": {
+    "file_path": "data/test_contract.pdf",
+    "expect_code": 200,
+    "expect_msg": "操作成功"
   },
-  "empty_name_contract": {
-    "contractName": "",
-    "courseId": "",
-    "contractNo": "CON20260113002",
-    "signDate": "2026-01-13",
-    "validityPeriod": "1年",
-    "amount": 899,
-    "signatory": "张三",
-    "contactPhone": "13800138000"
+  "upload_fail_not_pdf": {
+    "file_path": "data/test.txt",
+    "expect_code": 500,
+    "expect_msg": "操作失败"
   },
-  "invalid_course_contract": {
-    "contractName": "关联不存在课程合同",
-    "courseId": "999999",
-    "contractNo": "CON20260113003",
-    "signDate": "2026-01-13",
-    "validityPeriod": "1年",
-    "amount": 899,
-    "signatory": "张三",
-    "contactPhone": "13800138000"
+  "add_success": {
+    "name": "自动化测试合同001",
+    "phone": "13612341888",
+    "contractNo": "HT_AUTO_001",
+    "subject": "6",
+    "courseId": 43,
+    "channel": "0",
+    "activityId": 77,
+    "expect_code": 200,
+    "expect_msg": "操作成功"
   },
-  "empty_contract_no": {
-    "contractName": "空合同编号测试",
-    "courseId": "",
-    "contractNo": "",
-    "signDate": "2026-01-13",
-    "validityPeriod": "1年",
-    "amount": 899,
-    "signatory": "张三",
-    "contactPhone": "13800138000"
+  "add_fail_missing_phone": {
+    "name": "自动化测试合同002",
+    "contractNo": "HT_AUTO_002",
+    "subject": "6",
+    "courseId": 43,
+    "channel": "0",
+    "activityId": 77,
+    "expect_code": 500,
+    "expect_msg": "操作失败"
   },
-  "invalid_phone_contract": {
-    "contractName": "非法手机号合同",
-    "courseId": "",
-    "contractNo": "CON20260113004",
-    "signDate": "2026-01-13",
-    "validityPeriod": "1年",
-    "amount": 899,
-    "signatory": "张三",
-    "contactPhone": "1234567890123"
+  "query_exist": {
+    "params": {"contractNo": "HT_AUTO_001"},
+    "expect_code": 200,
+    "expect_msg": "查询成功",
+    "expect_total_gt": 0
   },
-  "file_paths": {
-    "valid_pdf": "../data/test_contract.pdf",
-    "invalid_txt": "../data/test_contract.txt",
-    "invalid_img": "../data/test_contract.png",
-    "empty_file": "../data/empty_file.pdf"
+  "query_not_exist": {
+    "params": {"contractNo": "HT_AUTO_999"},
+    "expect_code": 200,
+    "expect_msg": "查询成功",
+    "expect_total": 0
+  },
+  "delete_success": {
+    "expect_msg": "删除成功"
+  },
+  "delete_fail_invalid_id": {
+    "id": 9999999999999999,
+    "expect_msg": "删除失败"
   }
 }
