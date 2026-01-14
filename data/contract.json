@@ -1,0 +1,58 @@
+{
+  "normal_contract": {
+    "contractName": "Python自动化课程购买合同",
+    "courseId": "",
+    "contractNo": "CON20260113001",
+    "signDate": "2026-01-13",
+    "validityPeriod": "1年",
+    "amount": 899,
+    "signatory": "张三",
+    "contactPhone": "13800138000"
+  },
+  "empty_name_contract": {
+    "contractName": "",
+    "courseId": "",
+    "contractNo": "CON20260113002",
+    "signDate": "2026-01-13",
+    "validityPeriod": "1年",
+    "amount": 899,
+    "signatory": "张三",
+    "contactPhone": "13800138000"
+  },
+  "invalid_course_contract": {
+    "contractName": "关联不存在课程合同",
+    "courseId": "999999",
+    "contractNo": "CON20260113003",
+    "signDate": "2026-01-13",
+    "validityPeriod": "1年",
+    "amount": 899,
+    "signatory": "张三",
+    "contactPhone": "13800138000"
+  },
+  "empty_contract_no": {
+    "contractName": "空合同编号测试",
+    "courseId": "",
+    "contractNo": "",
+    "signDate": "2026-01-13",
+    "validityPeriod": "1年",
+    "amount": 899,
+    "signatory": "张三",
+    "contactPhone": "13800138000"
+  },
+  "invalid_phone_contract": {
+    "contractName": "非法手机号合同",
+    "courseId": "",
+    "contractNo": "CON20260113004",
+    "signDate": "2026-01-13",
+    "validityPeriod": "1年",
+    "amount": 899,
+    "signatory": "张三",
+    "contactPhone": "1234567890123"
+  },
+  "file_paths": {
+    "valid_pdf": "../data/test_contract.pdf",
+    "invalid_txt": "../data/test_contract.txt",
+    "invalid_img": "../data/test_contract.png",
+    "empty_file": "../data/empty_file.pdf"
+  }
+}

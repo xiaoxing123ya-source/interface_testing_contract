@@ -1,0 +1,22 @@
+{
+  "success_case": {
+    "username": "admin",
+    "password": "HM_2023_test",
+    "code": "2"
+  },
+  "empty_username": {
+    "username": "",
+    "password": "HM_2023_test",
+    "code": "2"
+  },
+  "wrong_password": {
+    "username": "admin",
+    "password": "wrong_123456",
+    "code": "2"
+  },
+  "wrong_code": {
+    "username": "admin",
+    "password": "HM_2023_test",
+    "code": "8888"
+  }
+}
